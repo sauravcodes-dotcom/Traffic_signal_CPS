@@ -1,0 +1,37 @@
+{
+  "_comment": "Approach mapping for NGSIM Lankershim Int_ID 2. Codes are from the official data dictionary (https://data.transportation.gov/api/views/8ect-6jqj/columns.json): Int_ID 1 = southernmost .. 4 = northernmost, Direction 1 EB / 2 NB / 3 WB / 4 SB, Movement 1 through / 2 left / 3 right. Int_ID 2 was chosen because it is the only intersection with through records in all four directions (portal query, 2026-12-06). Approaches are named after the side vehicles come FROM (southbound = North approach). Cross-street names, lane semantics for Lane_ID >= 10, stop-line positions and signal timing must be checked against Lankershim_Blvd_Metadata_Documentation.pdf and the signal timing sheets before any claim about them.",
+  "intersection_id": 2,
+  "location": "lankershim",
+  "direction_to_approach": {
+    "4": "N",
+    "2": "S",
+    "3": "E",
+    "1": "W"
+  },
+  "movements": [
+    1
+  ],
+  "reference_distance_m": 150.0,
+  "reference_distance_overrides_m": {
+    "S": 75.0
+  },
+  "_reference_distance_comment": "S (northbound) trips are first observed only about 77 m before the Int_ID 2 zone, because the Int_ID 1 zone ends there (run on the 2026-12-06 download: median first-observation distance 77.3 m). The S virtual detector is therefore placed at 75 m; a 150 m detector would censor all S trips. E/W trips are first observed at the zone entry (median 0-2.5 m), so their demand falls back to discharge counts.",
+  "queue_speed_mps": 2.2352,
+  "max_gap_s": 1.0,
+  "bin_s": 1.0,
+  "start_ms": null,
+  "end_ms": null,
+  "_through_lanes_comment": "Leave empty to infer from regular Lane_IDs 1-9 used by included vehicles (reported in metadata.json); set explicitly once verified against the geometry documentation.",
+  "through_lanes": {},
+  "min_uncensored_fraction": 0.8,
+  "demand_source": {
+    "N": "auto",
+    "S": "auto",
+    "E": "auto",
+    "W": "auto"
+  },
+  "smoothing_window_s": 60,
+  "n_cells": 10,
+  "dx_m": 15.0,
+  "notes": "Through movements only, to match the four-approach CTM prototype (no turns)."
+}

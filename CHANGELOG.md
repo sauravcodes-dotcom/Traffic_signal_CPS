@@ -4,6 +4,19 @@
 package as first committed (1b56bff): every file under `outputs/final/` still matches it, and
 the source and documentation files changed in the entries below differ from it on purpose.
 
+## 2026-12-06: Four-approach prototype and NGSIM Lankershim data (separately scoped extension)
+
+Branch `feature/four-approach-ngsim-extension`, from `14373cb`. This is additive: no existing module, checkpoint, report or `outputs/final/` file changed.
+
+- `traffic_cps/complex_intersection.py`: an independent four-arm (N/S/E/W) CTM with two through phases. It reuses `TrafficConfig` and `SignalController`. It adds fixed-time (split) and generalized pressure (sum or critical-lane max) baselines and a trace monitor (`monitor4`) for conflicts, min/max green, clearance, queue capacity, service window and mass balance. With symmetric pairs and deterministic arrivals it reproduces the two-approach model exactly.
+- `scripts/four_approach_experiment.py`: equivalence check, validation tuning (seeds 1101–1106) and held-out evaluation (2101–2112) on seven synthetic scenarios, plus optional observed-demand scenarios. Results are in `outputs/extension/four_approach/` and `outputs/extension/four_approach_ngsim/`.
+- NGSIM pipeline:
+  - `traffic_cps/ngsim.py`, `traffic_cps/ngsim_synthetic.py` (a schema-faithful synthetic fixture), `scripts/prepare_ngsim_lankershim.py` and `scripts/summarize_ngsim.py`;
+  - configuration in `data/config/lankershim_int2.json`, with documentation in `data/README.md`;
+  - ran on the real Lankershim rows (1,607,319 records, not committed) for Int_ID 2. The compact summary is in `outputs/extension/ngsim_lankershim_int2/`.
+- Docs: `docs/complex_intersection_notes.md` and `docs/data_experimental_setup.md`.
+- Tests: 40 new (27 four-approach, 13 pipeline). The full suite has 76 tests, all passing. `.gitignore` now whitelists `outputs/extension/` and ignores `data/raw/` and `data/processed/`.
+
 ## 2026-12-04: Final theory, CTM and DQN comparison
 
 - Added matched-state switching landscapes, independently evaluated the frozen DQN with paired forced-action returns, and compared its deterministic continuation with optimized CTM. Reused the committed, rate-free and imitation checkpoints.

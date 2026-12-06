@@ -46,6 +46,10 @@ python scripts/dqn_vs_planner.py     # seed-averaged DQN vs the exact planner
 python scripts/investigation_figures.py
 ```
 
+## Extension: four-approach intersection and real-world data (Dec 2026)
+
+This extension is separately scoped and additive. It adds a four-arm CTM prototype ([`traffic_cps/complex_intersection.py`](traffic_cps/complex_intersection.py), [notes](docs/complex_intersection_notes.md)) and an NGSIM Lankershim preprocessing pipeline ([`data/README.md`](data/README.md)). The Data and Experimental Setup draft is [`docs/data_experimental_setup.md`](docs/data_experimental_setup.md). Run it with `python scripts/four_approach_experiment.py` and `python scripts/prepare_ngsim_lankershim.py --synthetic`.
+
 ## Quick start
 
 ```bash

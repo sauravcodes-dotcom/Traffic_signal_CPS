@@ -1,0 +1,110 @@
+{
+  "config": {
+    "intersection_id": 2,
+    "location": "lankershim",
+    "direction_to_approach": {
+      "4": "N",
+      "2": "S",
+      "3": "E",
+      "1": "W"
+    },
+    "movements": [
+      1
+    ],
+    "reference_distance_m": 150.0,
+    "reference_distance_overrides_m": {
+      "S": 75.0
+    },
+    "queue_speed_mps": 2.2352,
+    "max_gap_s": 1.0,
+    "bin_s": 1.0,
+    "start_ms": null,
+    "end_ms": null,
+    "through_lanes": {},
+    "min_uncensored_fraction": 0.8,
+    "demand_source": {
+      "N": "auto",
+      "S": "auto",
+      "E": "auto",
+      "W": "auto"
+    },
+    "smoothing_window_s": 60,
+    "n_cells": 10,
+    "dx_m": 15.0,
+    "notes": "Through movements only, to match the four-approach CTM prototype (no turns)."
+  },
+  "window_ms": [
+    1118935681000,
+    1118937741000
+  ],
+  "duration_s": 2060.0,
+  "lanes_used": {
+    "N": 3,
+    "S": 3,
+    "E": 1,
+    "W": 2
+  },
+  "lanes_inferred": {
+    "E": 1,
+    "N": 3,
+    "S": 3,
+    "W": 2
+  },
+  "lanes_from_config": {},
+  "coverage": {
+    "N": {
+      "included_crossings": 731,
+      "uncensored_fraction": 1.0,
+      "reference_distance_m": 150.0,
+      "median_first_obs_dist_m": 161.8619365794147,
+      "demand_source": "reference",
+      "requested": "auto"
+    },
+    "S": {
+      "included_crossings": 609,
+      "uncensored_fraction": 1.0,
+      "reference_distance_m": 75.0,
+      "median_first_obs_dist_m": 77.32197693608431,
+      "demand_source": "reference",
+      "requested": "auto"
+    },
+    "E": {
+      "included_crossings": 29,
+      "uncensored_fraction": 0.0,
+      "reference_distance_m": 150.0,
+      "median_first_obs_dist_m": 2.468350005221318,
+      "demand_source": "departures",
+      "requested": "auto"
+    },
+    "W": {
+      "included_crossings": 57,
+      "uncensored_fraction": 0.0,
+      "reference_distance_m": 150.0,
+      "median_first_obs_dist_m": 0.0,
+      "demand_source": "departures",
+      "requested": "auto"
+    },
+    "_excluded": {
+      "approach=E,movement=2": 20,
+      "approach=E,movement=3": 74,
+      "approach=N,movement=2": 341,
+      "approach=N,movement=3": 65,
+      "approach=S,movement=2": 27,
+      "approach=S,movement=3": 176,
+      "approach=W,movement=2": 77,
+      "approach=W,movement=3": 6
+    }
+  },
+  "n_records": 1607319,
+  "n_trips": 2442,
+  "n_crossings": 2212,
+  "mean_rates_veh_per_s_lane": {
+    "N": 0.11828478964401296,
+    "S": 0.09854368932038834,
+    "E": 0.01407766990291262,
+    "W": 0.01383495145631068
+  },
+  "source": "data/raw/ngsim_lankershim.csv",
+  "config_file": "data/config/lankershim_int2.json",
+  "derived_from": "NGSIM (US DOT/FHWA), CC BY-SA 3.0; see data/README.md"
+}

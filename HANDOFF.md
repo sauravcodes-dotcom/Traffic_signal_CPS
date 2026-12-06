@@ -1,5 +1,22 @@
 # Traffic Signal CPS handoff
 
+## Extension: four-approach intersection and NGSIM data (2026-12-06)
+
+- **Scope and owner.** Saurav's task-board items: real-world data, complex intersections, and the Data and Experimental Setup section. This work is separate from the completed class-project pass above. Branch `feature/four-approach-ngsim-extension`, from `main` at `14373cb`. It is local only and has not been pushed.
+- **Completed.**
+  - Four-approach CTM prototype with tests and a small experiment.
+  - NGSIM Lankershim pipeline, run on the real data for Int_ID 2.
+  - Draft write-ups in `docs/`.
+  - See the CHANGELOG entry for the file list.
+- **Key results.**
+  - The prototype reproduces the two-approach model exactly under symmetric deterministic demand. Independent Poisson pairs cost 2.09–2.23× the two-approach model.
+  - Critical-lane pressure helps under asymmetric demand.
+  - Observed Int_ID 2 through demand, projected to one lane, is light (Y ≈ 0.25) despite real queues of up to 30 vehicles.
+- **Next steps for the team.**
+  - Transcribe the Lankershim signal timing and check `Int_ID` 1–4 against the "three signalized intersections" in the metadata PDF.
+  - Decide whether processed real-data outputs may be committed (CC BY-SA 3.0).
+  - Extend phases and turning movements before any four-arm RL.
+
 ## Final class-project pass
 
 - Fast-forwarded to 6ace5ee and completed the final roadmap: 42 archived, 6 earlier and 49 independent platoon states, 9 stratified DQN-visited states, and 12 independent frozen-policy gap checks. The theory matched 47/49 independent actions and the committed DQN 25/49. Six dry states and one visited state showed opposite network versus return preferences at both horizons.

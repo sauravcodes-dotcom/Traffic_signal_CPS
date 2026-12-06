@@ -23,3 +23,9 @@ outputs/*
 *.log
 *.tmp
 report/build/
+# Dec 2026 extension (four-approach prototype, NGSIM pipeline): small committed results
+!outputs/extension/
+!outputs/extension/**
+# Raw and locally processed real-world data stay out of Git (see data/README.md)
+data/raw/
+data/processed/

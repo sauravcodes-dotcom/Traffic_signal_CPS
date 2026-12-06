@@ -1,0 +1,102 @@
+{
+  "config": {
+    "intersection_id": 2,
+    "location": "lankershim",
+    "direction_to_approach": {
+      "4": "N",
+      "2": "S",
+      "3": "E",
+      "1": "W"
+    },
+    "movements": [
+      1
+    ],
+    "reference_distance_m": 150.0,
+    "reference_distance_overrides_m": {
+      "S": 75.0
+    },
+    "queue_speed_mps": 2.2352,
+    "max_gap_s": 1.0,
+    "bin_s": 1.0,
+    "start_ms": null,
+    "end_ms": null,
+    "through_lanes": {},
+    "min_uncensored_fraction": 0.8,
+    "demand_source": {
+      "N": "auto",
+      "S": "auto",
+      "E": "auto",
+      "W": "auto"
+    },
+    "smoothing_window_s": 60,
+    "n_cells": 10,
+    "dx_m": 15.0,
+    "notes": "Through movements only, to match the four-approach CTM prototype (no turns)."
+  },
+  "window_ms": [
+    1118935680000,
+    1118935724000
+  ],
+  "duration_s": 44.0,
+  "lanes_used": {
+    "N": 2,
+    "S": 1,
+    "E": 1,
+    "W": 1
+  },
+  "lanes_inferred": {
+    "E": 1,
+    "N": 2,
+    "S": 1,
+    "W": 1
+  },
+  "lanes_from_config": {},
+  "coverage": {
+    "N": {
+      "included_crossings": 3,
+      "uncensored_fraction": 1.0,
+      "reference_distance_m": 150.0,
+      "median_first_obs_dist_m": 201.0,
+      "demand_source": "reference",
+      "requested": "auto"
+    },
+    "S": {
+      "included_crossings": 2,
+      "uncensored_fraction": 0.5,
+      "reference_distance_m": 75.0,
+      "median_first_obs_dist_m": 130.75,
+      "demand_source": "departures",
+      "requested": "auto"
+    },
+    "E": {
+      "included_crossings": 2,
+      "uncensored_fraction": 0.5,
+      "reference_distance_m": 150.0,
+      "median_first_obs_dist_m": 103.625,
+      "demand_source": "departures",
+      "requested": "auto"
+    },
+    "W": {
+      "included_crossings": 1,
+      "uncensored_fraction": 1.0,
+      "reference_distance_m": 150.0,
+      "median_first_obs_dist_m": 161.5999999999997,
+      "demand_source": "reference",
+      "requested": "auto"
+    },
+    "_excluded": {
+      "approach=N,movement=2": 1
+    }
+  },
+  "n_records": 1834,
+  "n_trips": 9,
+  "n_crossings": 9,
+  "mean_rates_veh_per_s_lane": {
+    "N": 0.03409090909090909,
+    "S": 0.045454545454545456,
+    "E": 0.045454545454545456,
+    "W": 0.022727272727272728
+  },
+  "source": "SYNTHETIC fixture (traffic_cps/ngsim_synthetic.py), NOT NGSIM data",
+  "config_file": "data/config/lankershim_int2.json"
+}

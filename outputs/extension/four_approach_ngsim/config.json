@@ -1,0 +1,162 @@
+{
+  "traffic_config": {
+    "n_cells": 10,
+    "dx": 15.0,
+    "dt": 1.0,
+    "free_speed": 15.0,
+    "wave_speed": 5.0,
+    "jam_density": 0.15,
+    "saturation_rate": 0.56,
+    "green_min": 8,
+    "green_max": 40,
+    "yellow": 3,
+    "all_red": 2,
+    "horizon": 1800,
+    "boundary_queue_limit": 45.0,
+    "stochastic_arrivals": true,
+    "observe_rates": true
+  },
+  "validation_seeds": [
+    1101,
+    1102,
+    1103,
+    1104,
+    1105,
+    1106
+  ],
+  "test_seeds": [
+    2101,
+    2102,
+    2103,
+    2104,
+    2105,
+    2106,
+    2107,
+    2108,
+    2109,
+    2110,
+    2111,
+    2112
+  ],
+  "scenarios": {
+    "sym_constant": {
+      "profile": "constant",
+      "base": [
+        0.2,
+        0.2,
+        0.2,
+        0.2
+      ]
+    },
+    "asym_groups": {
+      "profile": "constant",
+      "base": [
+        0.27,
+        0.27,
+        0.13,
+        0.13
+      ]
+    },
+    "asym_within": {
+      "profile": "constant",
+      "base": [
+        0.3,
+        0.08,
+        0.19,
+        0.19
+      ]
+    },
+    "variable": null,
+    "wave": "random-wave",
+    "congested": {
+      "profile": "constant",
+      "base": [
+        0.27,
+        0.25,
+        0.26,
+        0.24
+      ]
+    },
+    "overloaded": {
+      "profile": "constant",
+      "base": [
+        0.4,
+        0.4,
+        0.4,
+        0.4
+      ]
+    },
+    "observed_table": {
+      "profile": "table",
+      "base": [
+        0.22,
+        0.22,
+        0.22,
+        0.22
+      ]
+    },
+    "observed_mean_constant": {
+      "profile": "constant",
+      "base": [
+        0.12724719554060834,
+        0.10413969256757905,
+        0.014734925811921512,
+        0.015277856246076586
+      ]
+    }
+  },
+  "critical_flow_ratio_Y": {
+    "sym_constant": 0.7142857142857143,
+    "asym_groups": 0.7142857142857143,
+    "asym_within": 0.875,
+    "congested": 0.9464285714285714,
+    "overloaded": 1.4285714285714286,
+    "observed_mean_constant": 0.2545090210476516
+  },
+  "candidates": [
+    "Fixed-time g=12",
+    "Fixed-time g=16",
+    "Fixed-time g=20",
+    "Fixed-time g=24",
+    "Fixed-time g=30",
+    "Fixed-time g=36",
+    "Pressure-sum m=0",
+    "Pressure-sum m=2",
+    "Pressure-sum m=4",
+    "Pressure-sum m=6",
+    "Pressure-sum m=10",
+    "Pressure-sum m=16",
+    "Pressure-sum m=24",
+    "Pressure-max m=0",
+    "Pressure-max m=1",
+    "Pressure-max m=2",
+    "Pressure-max m=3",
+    "Pressure-max m=5",
+    "Pressure-max m=8",
+    "Pressure-max m=12"
+  ],
+  "selected": {
+    "Fixed-time": "Fixed-time g=36",
+    "Pressure-sum": "Pressure-sum m=24",
+    "Pressure-max": "Pressure-max m=12"
+  },
+  "tuning_scenarios": [
+    "sym_constant",
+    "asym_groups",
+    "asym_within",
+    "variable",
+    "wave",
+    "congested"
+  ],
+  "observed": {
+    "path": "data/processed/lankershim_int2/demand_smoothed.csv",
+    "rows": 2060,
+    "mean_rates": [
+      0.1272,
+      0.1041,
+      0.0147,
+      0.0153
+    ]
+  },
+  "note": "Validation selects one setting per policy family across all scenarios; held-out seeds are disjoint. Arrival streams depend only on (seed, demand)."
+}
