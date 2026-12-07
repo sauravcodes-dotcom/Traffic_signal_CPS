@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "configuration": {
+    "horizon_s": 40,
+    "schedule_grid_s": 1,
+    "tie_tolerance_veh_s": 1.0,
+    "green_min_s": 8,
+    "green_max_s": 40,
+    "clearance_s": 5,
+    "saturation_veh_per_s_per_approach": 0.56,
+    "forecast": "current deterministic rate held constant"
+  },
+  "panel": {
+    "cases": 52,
+    "decided_cases": 49,
+    "near_ties": 3,
+    "action_agreement_all": 1.0,
+    "action_agreement_outside_ties": 1.0,
+    "disagreements": 0,
+    "mean_ctm_regret_veh_s": 0.0,
+    "max_ctm_regret_veh_s": 0.0,
+    "gap_mae_veh_s": 0.1376923076922945,
+    "gap_max_abs_error_veh_s": 4.000000000000114,
+    "optimized_vs_exhaustive_action_disagreements": 0,
+    "max_optimized_saving_vs_exhaustive_veh_s": 0.8400000000000887,
+    "symmetric_exhaustive_reduction_max_error": 0.0
+  },
+  "runtime_ms": {
+    "arrival_curve_median": 1.6047079989220947,
+    "arrival_curve_max": 4.687250009737909,
+    "ctm_median": 10.968812508508563,
+    "ctm_max": 13.129082974046469
+  },
+  "exhaustive_counterexample": {
+    "description": "prespecified arrival-curve counterexample with independently timed within-group work",
+    "initial_arrivals_N_S_E_W": [
+      0.0,
+      5.0,
+      15.0,
+      5.0
+    ],
+    "later_arrivals": {
+      "N@33": 10,
+      "E@8": 12,
+      "E@23": 3,
+      "E@32": 4
+    },
+    "exhaustive_gap_veh_s": 0.6400000000005548,
+    "optimized_gap_veh_s": -7.2800000000002,
+    "exhaustive_action": 0,
+    "optimized_action": 1,
+    "optimized_cost_saving_veh_s": 16.920000000000528
+  },
+  "limitations": [
+    "Arrival curves use the free-flow point-queue projection and do not model spillback or schedule-dependent admission.",
+    "Reduced gap magnitudes and CTM gaps use different occupancy conventions; action, regret, and boundary behavior are primary.",
+    "This compact constructed panel is a mechanism test, not a prevalence estimate."
+  ]
+}

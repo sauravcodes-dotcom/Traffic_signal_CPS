@@ -1,5 +1,14 @@
 # Handoff for Codex: four-approach and NGSIM extension (state on 2026-12-07)
 
+## Four-approach analytical switching completion
+
+- The authorized design is `docs/superpowers/specs/2026-12-07-four-approach-arrival-rule-design.md`.
+- `traffic_cps/four_approach_arrival_rule.py` adds four independent arrival curves/queues, optimized legal reduced continuation, a diagnostic exhaustive continuation, and the independent deterministic four-CTM schedule enumerator. Do not replace the primary optimized continuation with the exhaustive heuristic.
+- `scripts/four_approach_arrival_study.py` writes the prespecified compact panel to `outputs/extension/four_approach_arrival/`. The 52 cases give 100% action agreement with CTM, zero regret, and exact symmetric reduction. A separately fixed asymmetric-arrival counterexample proves exhaustive continuation can be action-wrong (+0.64 versus −7.28 vehicle-second gap).
+- Ten focused tests cover independent curves, no capacity sharing, historical two-approach reduction, the continuation counterexample, CTM parity/equivalence, asymmetry, empty partners, legal actions and validation.
+- No DQN was trained. Historical modules, checkpoints, report artifacts and `outputs/final/` remain unchanged.
+- Final local verification: 94 tests pass; all 14 protected snapshot hashes match; a fresh run reproduces every non-timing result exactly.
+
 ## Stage 2 completion state
 
 - Stage 2 implementation is committed locally as `199fe0c` on `feature/four-approach-ngsim-extension` (design commit `a801cb0`).

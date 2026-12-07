@@ -45,7 +45,7 @@ So the generalisation adds no numerical artefact.
 
 1. **One approach per phase is no longer true.** Each phase serves two approaches that discharge in parallel. Green time is consumed by the **critical** (most loaded) approach of the group, not by the sum. The relevant load measure is the critical flow ratio Y = Σ_groups max_{i∈group} λ_i / s (`degree_of_saturation`). In the within-group asymmetric scenario, N carries 0.30 veh/s and S carries 0.08 veh/s. The sum of the group's demand looks moderate, yet Y = 0.875.
 2. **Stochastic pairs are not two copies.** With independent Poisson arrivals on N and S (equal means), the four-approach cost is on average **2.09×** the two-approach cost under fixed time (per-seed range 1.47–2.89, 36 seed-profile cases). It is **2.23×** under pressure control (range 1.45–3.04), not 2×. With pressure control the phase traces also diverge, because the controller reacts to the sum of two independent queues. The randomness of the critical lane costs extra delay. The two-approach model's "aggregate NS movement" interpretation hides this.
-3. **The reduced theory and planners are two-queue objects.** These include the two-plan switching threshold τ*, the arrival-curve delay balance (`arrival_rule.py`), the reduced Bellman model and the exhaustive CTM planner. With four approaches the decision depends on at least the two critical queues and their arrival curves. "Exhaustive service" of a phase is also ambiguous, because one approach in the group can empty while the other still has a queue. None of these tools were extended here, and their results should not be quoted for the four-arm case.
+3. **The historical reduced theory and planners are two-queue objects.** These include the two-plan switching threshold τ*, `arrival_rule.py`, the reduced Bellman model and the original exhaustive CTM planner. The later analytical extension in `four_approach_arrival_rule.py` is separate: it retains four independent curves and queues and enumerates optimized legal continuations. Its results do not retroactively make the historical two-queue formulas valid for a four-arm state.
 4. **Spillback and turning interactions.** Ignoring them was already a simplification for two approaches. A real four-arm intersection (Section 6) has turn bays, permitted left turns that conflict with opposing through traffic, and closely spaced neighbouring signals. These effects are first-order there.
 
 ## 4. What changes in the signal controller
@@ -124,4 +124,17 @@ python -m pytest -q tests/test_complex_intersection.py      # 27 tests
 python scripts/four_approach_experiment.py                  # ~35 s on one CPU core
 # outputs/extension/four_approach/{equivalence,validation,episode_metrics,summary}.csv,
 #   config.json, fig_cost_by_scenario.png, fig_queues_asym_within.png
+```
+
+## 9. Analytical arrival-curve extension
+
+The analytical extension keeps a separate stop-line arrival curve and point queue for N, S, E and W. During NS green, N and S each discharge up to their own saturation rate; EW behaves analogously. Unused service on an empty partner is not transferred. For each legal first-switch delay, the method enumerates all later legal two-group schedules and minimizes total post-service queueing time. A four-arm CTM enumerator supplies the deterministic numerical reference on the same initial state, forecast, horizon and signal clock.
+
+The 52-case compact study covers pairwise-symmetric reductions, within-phase imbalance, an empty partner, different approach arrival times, both starting groups and green ages near the minimum and maximum. The reduced method and CTM agree on every first action; 49 cases lie outside the declared ±1 vehicle-second tie band, and reduced-policy CTM regret is zero. The gap MAE is 0.138 vehicle-seconds and the maximum error is 4.00. Under pairwise symmetry, generalized exhaustive continuation is exactly twice the historical two-approach ADB cost.
+
+That symmetry does not justify exhaustive service generally. A preserved four-curve counterexample gives a +0.64 vehicle-second exhaustive gap (keep) but a −7.28 optimized gap (switch), with 16.92 vehicle-seconds lower optimized cost. The primary rule therefore optimizes continuation; exhaustive service is only a diagnostic. The free-flow curve projection still omits spillback and schedule-dependent admission, and the compact deterministic panel is not a prevalence estimate.
+
+```bash
+python -m pytest -q tests/test_four_approach_arrival_rule.py
+python scripts/four_approach_arrival_study.py --output outputs/extension/four_approach_arrival
 ```

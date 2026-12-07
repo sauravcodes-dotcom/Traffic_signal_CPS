@@ -4,6 +4,15 @@
 package as first committed (1b56bff): every file under `outputs/final/` still matches it, and
 the source and documentation files changed in the entries below differ from it on purpose.
 
+## 2026-12-07: Four-approach analytical switching extension
+
+- Added a four-approach arrival-curve rule that preserves independent N/S/E/W queues, serves opposing approaches simultaneously with separate saturation constraints, and optimizes every legal reduced continuation by first-switch delay. The historical two-approach `arrival_rule.py` is unchanged.
+- Added a generalized exhaustive-service continuation as a diagnostic rather than an assumed optimum. It reduces exactly to twice the historical two-approach cost under pairwise symmetry, but a fixed asymmetric-arrival counterexample changes the preferred first action: exhaustive service gives a +0.64 vehicle-second gap (keep), while optimized continuation gives −7.28 (switch) and saves 16.92 vehicle-seconds.
+- Added an independent vectorized four-arm CTM schedule enumerator with direct-environment parity tests and common horizons, signal clocks, forecasts and legal schedules.
+- Added a deterministic 52-case study spanning pairwise symmetry, within-phase asymmetry, empty partners, differing arrival times and green ages 8, 20 and 39 s. The optimized reduced rule agrees with CTM on all 52 actions (49 outside a predeclared ±1 vehicle-second tie band), with zero CTM first-action regret. Gap MAE/max error are 0.138/4.00 vehicle-seconds. This is a compact mechanism panel, not a prevalence or universal-optimality claim.
+- Added the mathematical design, ten focused tests, compact CSV/JSON results, and research/handoff documentation. No DQN was trained and no historical output was modified.
+- Verification: all 94 repository tests pass, all 14 original snapshot hashes match, and a fresh experiment run exactly reproduces all non-timing case columns and non-runtime summary fields.
+
 ## 2026-12-07: Stage 2 NGSIM evidence and geometry validation
 
 - Added a human-readable evidence register and machine-readable evidence index with stable claim IDs, evidence classes, confidence, source locators and explicit unresolved claims.

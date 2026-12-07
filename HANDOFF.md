@@ -1,5 +1,15 @@
 # Traffic Signal CPS handoff
 
+## Four-approach analytical switching extension (2026-12-07)
+
+- **Model.** `traffic_cps/four_approach_arrival_rule.py` retains four independent arrival curves and queues. NS or EW approaches discharge in parallel at independent per-approach saturation rates; capacity is never transferred between partners. The primary rule enumerates all legal reduced schedules and minimizes continuation cost separately for each first-switch delay.
+- **Reference.** The same module includes an independent vectorized four-arm CTM schedule enumerator using the existing one-second signal clock, deterministic forecast, initial state and pre-step vehicle-time convention. The original two-approach rule and CTM are untouched.
+- **Results.** The 52-case compact panel in `outputs/extension/four_approach_arrival/` has 52/52 action agreement with CTM, including 49 decisions outside ±1 vehicle-second, zero first-action regret, and 0.138/4.00 vehicle-second mean/maximum gap error. Pairwise symmetry reduces exactly to twice the historical two-approach exhaustive cost.
+- **Important negative result.** Exhaustive continuation is not generally optimal. In the archived asymmetric-arrival counterexample it chooses keep (+0.64 vehicle-second gap), while optimized continuation chooses switch (−7.28) and lowers total reduced cost by 16.92 vehicle-seconds. Exhaustive service remains only a diagnostic.
+- **Limits.** The arrival projection remains a free-flow point-queue model without spillback or schedule-dependent inlet admission. The panel is constructed and deterministic; it does not establish prevalence or stochastic optimality.
+- **Reproduce.** Run `python scripts/four_approach_arrival_study.py --output outputs/extension/four_approach_arrival` and `python -m pytest -q`.
+- **Verification.** All 94 repository tests pass and all 14 protected `outputs/final/` hashes match. A fresh rerun exactly reproduces all 26 non-timing case columns and the non-runtime JSON summary; wall-clock fields are descriptive and machine-dependent.
+
 ## Stage 2: NGSIM evidence validation (2026-12-07)
 
 - **Branch.** `feature/four-approach-ngsim-extension`; Stage 2 implementation commit `199fe0c`. The original two-approach work and completed four-approach extension are preserved.
@@ -8,7 +18,7 @@
 - **South anomaly.** Independent replay matches all 7,809 nonempty processed cells and 570 three-lane above-jam flags. The flags are temporally persistent and almost entirely ordinary lanes. Four-lane normalization removes the flags, but lane 4's full longitudinal continuity is unresolved; this remains a sensitivity, not a production change.
 - **Outputs.** Compact diagnostics are in `outputs/extension/ngsim_geometry/`. The raw CSV and complete processed archive remain local and uncommitted.
 - **Verification.** 21 focused and 84 full tests pass. All 14 `outputs/final/` checksums match. Real-data preprocessing and both four-approach experiment families reproduce their archived numeric results; only machine-precision serialization/reduction differences remain (maximum 5.7e-14 for preprocessing and 1.5e-11 for experiment summaries).
-- **Next research stage.** After this Stage 2 commit is verified and pushed to the personal fork, design the four-approach analytical arrival-curve generalization. Do not treat the incomplete timing schema as a controller plan.
+- **Next research stage.** The four-approach analytical arrival-curve generalization is now implemented in the section above. Do not treat the incomplete NGSIM timing schema as a controller plan.
 
 ## Extension: four-approach intersection and NGSIM data (2026-12-06)
 

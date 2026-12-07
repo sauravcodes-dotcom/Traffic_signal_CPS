@@ -669,3 +669,37 @@ python -m pytest -q
 - **Q3. Mechanism:** timing of stop-line service relative to clearance governs the free-flow crossover. The inlet example changes the cost entirely through discharge, with no direct charge for admission.
 - **Q4. Reduction:** free-flow point-queue arrival curves recover all decisions on the compact independent panel. Known-cap correction to the current projection alone fails on the congested demonstration.
 - **Q5. Learned mechanism:** full-input imitation largely recovers the physical boundary. The reward-trained DQN and its independently evaluated continuation show sizable disagreements on selected states; no new training or general congestion reduction is needed to close this class report.
+
+## 12. Does arrival-curve switching generalize to four independent approaches?
+
+This separately scoped extension leaves the completed two-approach class project intact. Let the signal groups be $G_0=\{N,S\}$ and $G_1=\{E,W\}$. For each approach $i$, the existing free-flow projection produces arrival mass $a_i[k]$. Given a legal served-group schedule $p[k]$, the reduced dynamics are
+\[
+b_i[k]=q_i[k]+a_i[k],\qquad
+d_i[k]={\bf1}\{i\in G_{p[k]}\}\min(b_i[k],\mu\Delta t),\qquad
+q_i[k+1]=b_i[k]-d_i[k].
+\]
+The objective is $J=\Delta t\sum_k\sum_i q_i[k+1]$. N and S (or E and W) receive simultaneous but independent service, so an empty approach cannot donate capacity to its partner.
+
+For each legal first-switch delay $c$, define $V(c)$ as the minimum $J$ over all legal continuation schedules with that delay. The signed gap
+\[
+\Delta_{AC}=V(0)-\min_{c\geq1}V(c)
+\]
+is negative when switching now is preferred. `traffic_cps/four_approach_arrival_rule.py` evaluates these schedules vectorially. Its independent CTM reference enumerates the identical legal schedules using the four physical density fields, source queues, deterministic forecast, one-second signal clock and pre-step full-occupancy cost.
+
+Generalized exhaustive service—leave a group only when both served queues are empty and the other group has work, or at maximum green—is not generally optimal. A fixed 50 s four-curve counterexample starts with arrivals $(0,5,15,5)$, then places 10 vehicles on N at 33 s and 12, 3 and 4 vehicles on E at 8, 23 and 32 s. Exhaustive continuation gives a **+0.64 vehicle-second** gap and keeps; optimized continuation gives **−7.28** and switches, reducing minimum reduced cost by **16.92 vehicle-seconds**. The exhaustive construction is retained because, under pairwise-symmetric N/S and E/W curves, it reduces exactly to twice the historical two-approach ADB cost—not because it is an optimal continuation theorem.
+
+The prespecified deterministic panel contains 52 cases: 36 pairwise-symmetric states, ten within-phase asymmetric states (including empty partners and unequal rates), and six states with unequal approach arrival times and both starting groups. Green ages 8, 20 and 39 s exercise minimum, interior and near-maximum boundaries. With a 40 s horizon and one-second schedule grid, the optimized arrival-curve rule agrees with the four-arm CTM on all 52 first actions and all 49 cases outside a predeclared ±1 vehicle-second tie band. Mean and maximum CTM regret are zero. Arrival-curve versus CTM gap error has MAE **0.138** and maximum **4.00 vehicle-seconds**. Optimized and exhaustive continuations happen to choose the same first action on this physical panel, although optimized continuation saves up to 0.84 vehicle-seconds; the separate counterexample is what rejects exhaustive optimality.
+
+The exact symmetric reduction checks both mathematics and implementation: the four-queue exhaustive cost equals twice `arrival_rule.plan_costs` at every candidate first-switch delay, and the vectorized four-arm CTM equals two copies of the original two-road CTM. Direct environment replay also matches the vectorized CTM costs. These equivalences apply only when the paired states and forecasts are identical.
+
+The analytical comparison is scientifically positive but bounded. It establishes that four independent curves plus optimized continuation can recover the deterministic reference on this compact free-flow/queued panel. It does not establish a closed-form four-approach threshold, universal agreement, prevalence under traffic data, stochastic optimality, or validity under spillback and schedule-dependent inlet admission. Reduced and CTM gap magnitudes also use different occupancy conventions, so action, boundary and regret comparisons are primary.
+
+Reproduce the compact evidence without training a DQN:
+
+```sh
+python -m pytest -q tests/test_four_approach_arrival_rule.py
+python scripts/four_approach_arrival_study.py \
+  --output outputs/extension/four_approach_arrival
+```
+
+The mathematical design is in `docs/superpowers/specs/2026-12-07-four-approach-arrival-rule-design.md`; per-case values are in `outputs/extension/four_approach_arrival/cases.csv` and aggregate conventions/results in `summary.json`.
