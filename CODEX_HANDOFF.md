@@ -2,6 +2,7 @@
 
 ## Four-approach analytical switching completion
 
+- Implementation commit: `92ec03d` on `feature/four-approach-ngsim-extension`; the handoff update follows separately.
 - The authorized design is `docs/superpowers/specs/2026-12-07-four-approach-arrival-rule-design.md`.
 - `traffic_cps/four_approach_arrival_rule.py` adds four independent arrival curves/queues, optimized legal reduced continuation, a diagnostic exhaustive continuation, and the independent deterministic four-CTM schedule enumerator. Do not replace the primary optimized continuation with the exhaustive heuristic.
 - `scripts/four_approach_arrival_study.py` writes the prespecified compact panel to `outputs/extension/four_approach_arrival/`. The 52 cases give 100% action agreement with CTM, zero regret, and exact symmetric reduction. A separately fixed asymmetric-arrival counterexample proves exhaustive continuation can be action-wrong (+0.64 versus −7.28 vehicle-second gap).

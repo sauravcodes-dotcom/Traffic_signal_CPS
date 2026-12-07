@@ -2,6 +2,7 @@
 
 ## Four-approach analytical switching extension (2026-12-07)
 
+- **Branch and implementation commit.** `feature/four-approach-ngsim-extension` at `92ec03d` before this handoff update; push only to `origin/feature/four-approach-ngsim-extension`.
 - **Model.** `traffic_cps/four_approach_arrival_rule.py` retains four independent arrival curves and queues. NS or EW approaches discharge in parallel at independent per-approach saturation rates; capacity is never transferred between partners. The primary rule enumerates all legal reduced schedules and minimizes continuation cost separately for each first-switch delay.
 - **Reference.** The same module includes an independent vectorized four-arm CTM schedule enumerator using the existing one-second signal clock, deterministic forecast, initial state and pre-step vehicle-time convention. The original two-approach rule and CTM are untouched.
 - **Results.** The 52-case compact panel in `outputs/extension/four_approach_arrival/` has 52/52 action agreement with CTM, including 49 decisions outside ±1 vehicle-second, zero first-action regret, and 0.138/4.00 vehicle-second mean/maximum gap error. Pairwise symmetry reduces exactly to twice the historical two-approach exhaustive cost.
