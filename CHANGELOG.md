@@ -4,6 +4,15 @@
 package as first committed (1b56bff): every file under `outputs/final/` still matches it, and
 the source and documentation files changed in the entries below differ from it on purpose.
 
+## 2026-12-07: Stage 2 NGSIM evidence and geometry validation
+
+- Added a human-readable evidence register and machine-readable evidence index with stable claim IDs, evidence classes, confidence, source locators and explicit unresolved claims.
+- Added a non-operational signal-timing schema. It records the supported 100 s cycle, actuation, clock-offset and aggregate-red evidence while leaving phase sequence, splits, yellow/all-red intervals and coordination offset `null` because the named ATSAC/RSM files are not available from the current portal.
+- Added an independent geometry utility and tests. It validates the evidence/config schemas, checks source hashes, replays the existing South cell calculation exactly, and emits compact lane-, cell-, run-, snapshot- and spacing-level diagnostics without changing `traffic_cps/ngsim.py`.
+- The supplied data contain 7,809 nonempty South cells and 570 above-jam flags under the historical three-lane divisor. They form 34 consecutive runs; all 536 adjacent pairs retain at least half their trip keys, and only one flagged snapshot includes a turn-bay code. A map-supported four-lane sensitivity removes the flags, but the raster does not establish lane 4's complete longitudinal availability, so historical preprocessing remains unchanged and no density is clipped.
+- Added compact derived evidence under `outputs/extension/ngsim_geometry/`; raw and full processed NGSIM data remain outside Git.
+- Verification: 21 focused NGSIM tests and all 84 repository tests pass; all 14 protected `outputs/final/` hashes match. The synthetic pipeline recreates all CSV and metadata files exactly. The real-data pipeline reproduces all six numeric tables (four byte-identical, two within 5.7e-14 serialization tolerance). The default four-approach episode table is exact, and the observed-demand episode table agrees within 1.2e-16 (aggregate summaries within 1.5e-11).
+
 ## 2026-12-06: Four-approach prototype and NGSIM Lankershim data (separately scoped extension)
 
 Branch `feature/four-approach-ngsim-extension`, from `14373cb`. This is additive: no existing module, checkpoint, report or `outputs/final/` file changed.

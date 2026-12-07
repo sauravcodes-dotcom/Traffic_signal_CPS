@@ -6,6 +6,8 @@ This folder holds the configuration and a small **synthetic** example for the NG
 data/
   README.md                     this file
   config/lankershim_int2.json   approach mapping and aggregation settings (Int_ID 2)
+  config/ngsim_evidence_index.json stable claim IDs and evidence classes
+  config/lankershim_signal_timing.json documented timing facts and explicit unknowns
   examples/synthetic_int2/      pipeline output on the SYNTHETIC fixture (not NGSIM data)
   raw/          (ignored)       downloaded NGSIM trajectories
   processed/    (ignored)       pipeline outputs from real data
@@ -52,7 +54,7 @@ The trajectory table has 25 columns. Units and codes are from the official dicti
 | `Global_X`, `Global_Y` | Front-centre position (ft), State Plane NAD83 | Distance to zone entry |
 | `v_length`, `v_Width`, `v_Class` | Vehicle length and width (ft); class (1 motorcycle, 2 auto, 3 truck) | – |
 | `v_Vel`, `v_Acc` | Instantaneous speed (ft/s) and acceleration (ft/s²) | Speed, queue state |
-| `Lane_ID` | Current lane. The dictionary text mixes in US-101 codes. **Lankershim codes ≥ 10 must be checked in the site metadata.** | Lane count inference (1–9 only) |
+| `Lane_ID` | Current lane. For Lankershim, ordinary lanes count from the left; left-turn bays start at 11, right-turn bays at 31, and the special midblock left bay is 101. | Lane-resolved diagnostics; historical lane-count inference uses 1–9 |
 | `O_Zone`, `D_Zone` | Origin zone (101–111) and destination zone (201–211) | – |
 | `Int_ID` | Intersection 1 (southernmost) to 4 (northernmost); 0 = not in an intersection | Approach / zone entry |
 | `Section_ID` | Arterial section 1–5; 0 = in an intersection | – |
@@ -98,9 +100,9 @@ The pipeline measures this per approach (the censoring report below) rather than
 
 ### What the trajectories do **not** give directly
 
-- **Signal states.** These are in the supporting signal-timing sheets, not in the trajectory table. The pipeline does not infer phases.
+- **Signal states.** These are in the supporting signal-timing sheets, not in the trajectory table. The current portal no longer exposes the ATSAC timing sheet or RSM named by the metadata, so the pipeline does not infer phases.
 - **Stop-line positions and geometry.** The zone entry (first record labelled `Int_ID = k`) stands in for the stop line.
-- **Lane semantics for `Lane_ID ≥ 10`** (turn bays, auxiliary lanes). Through-lane counts are inferred from lanes 1–9, or set explicitly in the config after checking the geometry.
+- **Exact lane continuity and use restrictions.** The official metadata defines the code ranges, but the available raster map does not establish where every taper begins or ends. Through-lane counts remain inferred in historical outputs unless a physical count is explicitly configured.
 
 ## 2. Getting the raw data (manual, about 300 MB)
 
@@ -200,7 +202,7 @@ Findings that shape how the data can be used:
 
 - **The S approach is only about 77 m long in the data.** Northbound vehicles leave the Int_ID 1 zone about 77 m before the Int_ID 2 zone, so a 150 m detector would censor every trip. The config therefore places the S detector at 75 m. That approach's demand is the controlled discharge of the neighbouring signal, not free arrivals.
 - **The cross streets are effectively unobserved upstream.** E/W through volumes are small (29 and 57 vehicles in 34 minutes; most cross-street traffic turns). Their per-lane lane counts rest on very few records.
-- **About 7% of S cell snapshots exceed the model's jam density** of 0.15 veh/m/lane, and 0.5% of N snapshots do. The likely causes are the zone-entry proxy, straight-line distances and lane assignment near the zone. These are binning artefacts or real short spacings, and not yet resolved. The cell densities should not be used as CTM initial conditions without checking.
+- **The South density flags are reproducible but geometry-dependent.** An independent replay exactly reproduces all 7,809 nonempty South cells and the 570 above-jam flags under the historical three-lane divisor. The violations occur in 34 consecutive runs; all 536 adjacent pairs retain at least half their trip keys, so they are not isolated rows. Restricting to regular lanes removes only one flag, and using a common median zone-entry reference leaves 557, so turn-bay contamination and per-vehicle stop-line variation are not sufficient explanations. A map-supported four-lane sensitivity removes every above-jam classification (maximum 0.15 veh/m/lane) without clipping observations or changing the jam density. This is a sensitivity result, not a silent correction: the available raster does not resolve how far lane 4 remains continuously available. See `docs/ngsim_evidence_register.md` and `outputs/extension/ngsim_geometry/`.
 - **Mean per-lane demand is light in the one-lane projection** (critical flow ratio Y ≈ 0.25), yet the observed S approach queues up to 30 vehicles. The real queues are not explained by through demand at the model's saturation rate. Signal timing, turning vehicles and the upstream signal must matter. Comparing with the official signal timing is the next step.
 
 The committed compact summary is in `outputs/extension/ngsim_lankershim_int2/` (`per_minute.csv`, `metadata.json`, `fig_ngsim_demand.png`). The per-second outputs remain local in `data/processed/` (ignored).
@@ -212,4 +214,18 @@ The committed compact summary is in `outputs/extension/ngsim_lankershim_int2/` (
 - **Arrival censoring on the cross streets.** Their demand estimate may come from discharge counts, which understate demand during red.
 - **The zone entry is not a surveyed stop line**, and straight-line distances assume straight approaches.
 - **Known NGSIM data-quality issues.** Video-transcribed trajectories contain position and speed noise. Published evaluations of the NGSIM freeway datasets report physically implausible accelerations and collisions (Punzo, Borzacchiello and Ciuffo, *Transportation Research Part C* 19(6), 2011; Coifman and Li, *Transportation Research Part B* 105, 2017). Speeds and accelerations here are used as recorded, without smoothing. Counts and entry times are less sensitive to this noise than speeds.
-- **Signal timing is in separate documents and has not been transcribed yet.** Comparing observed discharge with modelled phases needs that step.
+- **Signal timing is incomplete.** `data/config/lankershim_signal_timing.json` records only supported facts: a secondary source reports a 100 s cycle, actuation and an approximately +28 s video-clock offset; an official FHWA study reports aggregate red fractions. Phase sequence, green splits, yellow/all-red intervals and coordination offset remain `null` because the ATSAC sheet and RSM are unavailable from the current portal.
+
+## 7. Stage 2 evidence and geometry audit
+
+Run the independent utility without changing the preprocessing pipeline:
+
+```bash
+python scripts/validate_ngsim_geometry.py \
+    --input data/raw/ngsim_lankershim.csv \
+    --processed data/processed/lankershim_int2 \
+    --config data/config/lankershim_int2.json \
+    --output outputs/extension/ngsim_geometry
+```
+
+The evidence register uses stable claim IDs and separates primary documents, secondary reports, raw-data measurements, inferences and unresolved facts. The signal configuration preserves unknown quantities as `null`; it is not a controller timing plan. The geometry utility verifies source hashes, replays the existing cell transformation, reports lane/cell/run-level anomaly evidence, and performs lane-divisor and cell-boundary sensitivities. Raw trajectories and full processed outputs remain outside Git.

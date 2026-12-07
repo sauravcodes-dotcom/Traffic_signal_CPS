@@ -23,6 +23,41 @@
   "end_ms": null,
   "_through_lanes_comment": "Leave empty to infer from regular Lane_IDs 1-9 used by included vehicles (reported in metadata.json); set explicitly once verified against the geometry documentation.",
   "through_lanes": {},
+  "_geometry_evidence": {
+    "direction_mapping_evidence_ids": [
+      "DIR-CODE-001"
+    ],
+    "approaches": {
+      "N": {
+        "documented_through_lanes": 3,
+        "status": "primary_documented",
+        "evidence_ids": [
+          "GEOM-LANES-N-001"
+        ],
+        "uncertainty": "Read from the published lane-number map; the original CAD file is not exposed by the current portal."
+      },
+      "S": {
+        "documented_through_lanes": 4,
+        "status": "primary_documented",
+        "evidence_ids": [
+          "GEOM-LANES-S-001"
+        ],
+        "uncertainty": "The published raster supports four ordinary lanes and raw through trips use lane 4, but the map does not resolve lane 4's full longitudinal availability."
+      },
+      "E": {
+        "documented_through_lanes": null,
+        "status": "unresolved",
+        "evidence_ids": [],
+        "uncertainty": "The available raster map and short cross-street coverage do not establish an approach-wide through-lane count."
+      },
+      "W": {
+        "documented_through_lanes": null,
+        "status": "unresolved",
+        "evidence_ids": [],
+        "uncertainty": "The available raster map and short cross-street coverage do not establish an approach-wide through-lane count."
+      }
+    }
+  },
   "min_uncensored_fraction": 0.8,
   "demand_source": {
     "N": "auto",

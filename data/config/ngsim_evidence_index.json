@@ -1,0 +1,173 @@
+{
+  "schema_version": 1,
+  "claims": [
+    {
+      "id": "GEOM-INT-001",
+      "evidence_class": "primary_document",
+      "confidence": "high",
+      "source": "FHWA/ITS JPO, Lankershim Blvd Metadata Documentation (2016)",
+      "locator": "PDF page 16, Int_ID attribute",
+      "register_anchor": "#geom-int-001"
+    },
+    {
+      "id": "GEOM-SEC-001",
+      "evidence_class": "primary_document",
+      "confidence": "high",
+      "source": "FHWA/ITS JPO, Lankershim Blvd Metadata Documentation (2016)",
+      "locator": "PDF page 16, Section_ID attribute",
+      "register_anchor": "#geom-sec-001"
+    },
+    {
+      "id": "GEOM-COVER-001",
+      "evidence_class": "primary_document",
+      "confidence": "high",
+      "source": "FHWA-HRT-07-029, Lankershim Boulevard Dataset",
+      "locator": "Description, page 1",
+      "register_anchor": "#geom-cover-001"
+    },
+    {
+      "id": "GEOM-INT2-001",
+      "evidence_class": "primary_document",
+      "confidence": "high",
+      "source": "FHWA-HEP-21-008, Evaluation of Methods for Modeling Vehicle Activity at Signalized Intersections",
+      "locator": "Report page 3 and Figure 1",
+      "register_anchor": "#geom-int2-001"
+    },
+    {
+      "id": "GEOM-LANES-N-001",
+      "evidence_class": "primary_document",
+      "confidence": "moderate",
+      "source": "FHWA-HEP-21-008, adapted NGSIM domain map",
+      "locator": "Report page 5, Figure 3, southbound approach to Intersection 2",
+      "register_anchor": "#geom-lanes-n-001"
+    },
+    {
+      "id": "GEOM-LANES-S-001",
+      "evidence_class": "primary_document",
+      "confidence": "moderate",
+      "source": "FHWA-HEP-21-008, adapted NGSIM domain map",
+      "locator": "Report page 5, Figure 3, northbound approach to Intersection 2",
+      "register_anchor": "#geom-lanes-s-001"
+    },
+    {
+      "id": "LANE-ID-001",
+      "evidence_class": "primary_document",
+      "confidence": "high",
+      "source": "FHWA/ITS JPO, Lankershim Blvd Metadata Documentation (2016)",
+      "locator": "PDF page 15, Lane_ID attribute",
+      "register_anchor": "#lane-id-001"
+    },
+    {
+      "id": "DIR-CODE-001",
+      "evidence_class": "primary_document",
+      "confidence": "high",
+      "source": "FHWA/ITS JPO, Lankershim Blvd Metadata Documentation (2016)",
+      "locator": "PDF page 16, Direction attribute",
+      "register_anchor": "#dir-code-001"
+    },
+    {
+      "id": "SIGNAL-PACKAGE-001",
+      "evidence_class": "primary_document",
+      "confidence": "high",
+      "source": "FHWA/ITS JPO, Lankershim Blvd Metadata Documentation (2016)",
+      "locator": "PDF page 4, Native Data Set Environment",
+      "register_anchor": "#signal-package-001"
+    },
+    {
+      "id": "SIGNAL-RSM-001",
+      "evidence_class": "primary_document",
+      "confidence": "high",
+      "source": "FHWA/ITS JPO, Lankershim Blvd Metadata Documentation (2016)",
+      "locator": "PDF pages 10-12, Signal Timing",
+      "register_anchor": "#signal-rsm-001"
+    },
+    {
+      "id": "SIGNAL-PORTAL-001",
+      "evidence_class": "primary_document",
+      "confidence": "high",
+      "source": "ITS JPO data portal metadata API for dataset 8ect-6jqj",
+      "locator": "metadata.attachments, accessed 2026-12-06",
+      "register_anchor": "#signal-portal-001"
+    },
+    {
+      "id": "SIGNAL-CYCLE-001",
+      "evidence_class": "secondary_source",
+      "confidence": "moderate",
+      "source": "Dongyan Su, Modeling, Estimation and Control of Traffic (UC Berkeley dissertation, 2014)",
+      "locator": "Chapter 3, page 42",
+      "register_anchor": "#signal-cycle-001"
+    },
+    {
+      "id": "SIGNAL-ACT-001",
+      "evidence_class": "secondary_source",
+      "confidence": "moderate",
+      "source": "Dongyan Su, Modeling, Estimation and Control of Traffic (UC Berkeley dissertation, 2014)",
+      "locator": "Chapter 3, pages 36 and 41",
+      "register_anchor": "#signal-act-001"
+    },
+    {
+      "id": "SIGNAL-COORD-001",
+      "evidence_class": "inference",
+      "confidence": "low",
+      "source": "Inference from common reported cycle and intersection clock offsets",
+      "locator": "Based on SIGNAL-CYCLE-001 and SIGNAL-CLOCK-001",
+      "register_anchor": "#signal-coord-001"
+    },
+    {
+      "id": "SIGNAL-CLOCK-001",
+      "evidence_class": "secondary_source",
+      "confidence": "moderate",
+      "source": "Dongyan Su, Modeling, Estimation and Control of Traffic (UC Berkeley dissertation, 2014)",
+      "locator": "Chapter 3, page 36",
+      "register_anchor": "#signal-clock-001"
+    },
+    {
+      "id": "SIGNAL-RED-001",
+      "evidence_class": "primary_document",
+      "confidence": "high",
+      "source": "FHWA-HEP-21-008, Evaluation of Methods for Modeling Vehicle Activity at Signalized Intersections",
+      "locator": "Report pages 5-6",
+      "register_anchor": "#signal-red-001"
+    },
+    {
+      "id": "DATA-COVER-001",
+      "evidence_class": "primary_document",
+      "confidence": "high",
+      "source": "FHWA-HEP-21-008, Evaluation of Methods for Modeling Vehicle Activity at Signalized Intersections",
+      "locator": "Report page 4, Section 2.1",
+      "register_anchor": "#data-cover-001"
+    },
+    {
+      "id": "DATA-RAW-001",
+      "evidence_class": "raw_dataset_measurement",
+      "confidence": "high",
+      "source": "Supplied Lankershim trajectory CSV, SHA-256 60bbe7625c969b79ca64e2092e56026ca54ca7b58633f9e92163a8b6f9e38b25",
+      "locator": "All rows, Location=lankershim",
+      "register_anchor": "#data-raw-001"
+    },
+    {
+      "id": "DATA-LANE-S-001",
+      "evidence_class": "raw_dataset_measurement",
+      "confidence": "high",
+      "source": "Stage 2 geometry diagnostic on the supplied raw CSV",
+      "locator": "outputs/extension/ngsim_geometry/lane_usage.csv, approach S",
+      "register_anchor": "#data-lane-s-001"
+    },
+    {
+      "id": "DENS-S-001",
+      "evidence_class": "raw_dataset_measurement",
+      "confidence": "high",
+      "source": "Stage 2 geometry diagnostic on the supplied raw and processed data",
+      "locator": "outputs/extension/ngsim_geometry/summary.json and density_by_cell.csv",
+      "register_anchor": "#dens-s-001"
+    },
+    {
+      "id": "DENS-S-MECH-001",
+      "evidence_class": "inference",
+      "confidence": "moderate",
+      "source": "Stage 2 comparison of documented geometry with the current record-share lane inference",
+      "locator": "outputs/extension/ngsim_geometry/summary.json",
+      "register_anchor": "#dens-s-mech-001"
+    }
+  ]
+}

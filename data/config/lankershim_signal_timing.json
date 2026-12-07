@@ -1,0 +1,105 @@
+{
+  "schema_version": 1,
+  "site": "NGSIM Lankershim Boulevard",
+  "intersection_id": 2,
+  "nominal_controller": {
+    "cycle_length_s": {
+      "value": 100.0,
+      "status": "secondary_reported",
+      "evidence_ids": [
+        "SIGNAL-CYCLE-001"
+      ],
+      "uncertainty": "The original ATSAC timing sheet is not present in the current portal attachments."
+    },
+    "coordination": {
+      "value": null,
+      "status": "inferred",
+      "evidence_ids": [
+        "SIGNAL-COORD-001"
+      ],
+      "uncertainty": "A common reported cycle and clock offsets suggest coordination, but the primary timing plan is unavailable."
+    },
+    "actuation": {
+      "value": true,
+      "status": "secondary_reported",
+      "evidence_ids": [
+        "SIGNAL-ACT-001"
+      ],
+      "uncertainty": "Reported from a dissertation that used the original NGSIM timing package; the primary controller sheet is unavailable."
+    },
+    "phase_sequence": {
+      "value": null,
+      "status": "unresolved",
+      "evidence_ids": [],
+      "uncertainty": "Requires int088.pdf or equivalent ATSAC controller settings."
+    },
+    "green_intervals_s": {
+      "value": null,
+      "status": "unresolved",
+      "evidence_ids": [],
+      "uncertainty": "Nominal and cycle-specific green intervals require int088.pdf and RSM088-061605."
+    },
+    "yellow_intervals_s": {
+      "value": null,
+      "status": "unresolved",
+      "evidence_ids": [],
+      "uncertainty": "Requires int088.pdf."
+    },
+    "all_red_intervals_s": {
+      "value": null,
+      "status": "unresolved",
+      "evidence_ids": [],
+      "uncertainty": "Requires int088.pdf."
+    },
+    "coordination_offset_s": {
+      "value": null,
+      "status": "unresolved",
+      "evidence_ids": [],
+      "uncertainty": "Do not confuse the signal-clock/video-clock difference with a coordination offset."
+    }
+  },
+  "actual_operation": {
+    "cycle_records_available": {
+      "value": false,
+      "status": "primary_documented",
+      "evidence_ids": [
+        "SIGNAL-PORTAL-001"
+      ],
+      "uncertainty": "The current portal attachment list does not expose RSM088-061605."
+    },
+    "rsm_source_available": {
+      "value": false,
+      "status": "primary_documented",
+      "evidence_ids": [
+        "SIGNAL-RSM-001",
+        "SIGNAL-PORTAL-001"
+      ],
+      "uncertainty": "The metadata documents the historical RSM file, but the current portal does not expose it."
+    },
+    "signal_clock_minus_video_clock_s": {
+      "value": 28.0,
+      "status": "secondary_reported",
+      "evidence_ids": [
+        "SIGNAL-CLOCK-001"
+      ],
+      "uncertainty": "Approximate value reported for Intersection 2; not independently verified from RSM/video."
+    },
+    "observed_red_fraction": {
+      "value": {
+        "southbound_through": 0.48,
+        "northbound_through": 0.64,
+        "southbound_left": 0.75
+      },
+      "status": "primary_documented",
+      "evidence_ids": [
+        "SIGNAL-RED-001"
+      ],
+      "uncertainty": "Published aggregate fractions do not provide phase order or cycle-by-cycle intervals."
+    }
+  },
+  "missing_primary_artifacts": [
+    "int088.pdf (ATSAC controller timing sheet)",
+    "RSM088-061605 (cycle-by-cycle split monitor report)",
+    "signal-locations.jpg and int088.jpg (signal and detector diagrams)"
+  ]
+}

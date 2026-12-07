@@ -1,5 +1,15 @@
 # Handoff for Codex: four-approach and NGSIM extension (state on 2026-12-07)
 
+## Stage 2 completion state
+
+- The approved Stage 2 design is `docs/superpowers/specs/2026-12-06-ngsim-evidence-validation-design.md`.
+- Evidence is now indexed by stable IDs in `data/config/ngsim_evidence_index.json` and explained in `docs/ngsim_evidence_register.md`. The classifications deliberately distinguish official primary documents, secondary reporting, raw-data measurements, inference and unresolved facts.
+- `data/config/lankershim_signal_timing.json` is an evidence configuration, not an operational plan. The currently supported values are a secondary-reported 100 s cycle, actuated operation and approximately +28 s video-clock offset, plus official aggregate red fractions. The missing ATSAC `int088` timing sheet and `RSM088` mean phase order, green splits, clearance intervals and coordination offset remain `null`.
+- `scripts/validate_ngsim_geometry.py` uses the independent module `traffic_cps/ngsim_geometry.py`. It verifies hashes/configs, reproduces the historical processed cells, and writes compact diagnostics to `outputs/extension/ngsim_geometry/`.
+- South result: 7,809 nonempty cells, 570 historical above-jam flags, 34 consecutive runs and 536/536 adjacent pairs with Jaccard overlap at least 0.5. Only one flagged snapshot contains a turn-bay lane. A four-lane sensitivity reduces the maximum from 0.20 to exactly 0.15 veh/m/lane, but the map does not establish lane 4 continuity throughout the measured link. Do not silently replace the historical divisor or clip observations.
+- New focused tests are in `tests/test_ngsim_geometry.py`. The raw CSV and full processed data stay outside Git.
+- Final verification on 2026-12-07: 21 focused tests and all 84 repository tests pass; all 14 protected snapshot hashes pass. Preprocessing recreates all six numeric CSVs (four byte-identical; two differ only by at most 5.7e-14). The default four-approach episode table is exact. The observed-demand episode table differs by at most 1.2e-16 and summaries by at most 1.5e-11; policy selection and validation are exact.
+
 Read this first, then `AGENTS.md` (repository rules), `HANDOFF.md` and `CHANGELOG.md`. This file covers only Saurav's separately scoped extension of the CSCI 513 project. The original class-project work (two-approach model, DQN, planners, report) is complete and must not be changed.
 
 ## 1. Where the work lives

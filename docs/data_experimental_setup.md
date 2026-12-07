@@ -77,7 +77,7 @@ Arrivals are Poisson draws with intensity λ(t)Δt per step. When `stochastic_ar
 The FHWA Next Generation Simulation (NGSIM) program recorded about 500 m of Lankershim Boulevard in Universal City, Los Angeles. The collection details are:
 - **When:** 16 June 2005, 8:30–9:00 a.m., in two 15-minute periods. FHWA describes these as primarily congested conditions.
 - **How:** five synchronised rooftop video cameras. The NG-VIDEO software transcribed vehicle trajectories at **0.1 s** resolution.
-- **Coverage:** the FHWA fact sheet describes complete coverage of three signalized intersections. The trajectory table labels four intersection zones (`Int_ID` 1–4). The team should resolve this from the site metadata.
+- **Coverage:** the FHWA fact sheet describes complete camera coverage of three signals, while the official metadata defines four south-to-north intersection zones (`Int_ID` 1–4). Stage 2 treats these as different statements—camera coverage versus dataset zone coding—rather than forcing them to agree.
 - **Supporting data:** CAD/GIS geometry, ortho-photos, loop-detector data, signal timings, video, weather and analysis reports.
 - **Access:** the data are distributed by the US DOT data portal under CC BY-SA 3.0.
 
@@ -97,7 +97,7 @@ Each 0.1 s record has:
 - movement (through, left, right);
 - leader and follower IDs and headways.
 
-Signal states, stop-line positions and the meaning of special lane codes (≥ 10) are **not** in the trajectory table. They are in the supporting documents.
+Signal states and surveyed stop-line positions are **not** in the trajectory table. The official metadata defines the Lankershim lane-code families: ordinary lanes 1–10, left-turn bays 11–30, right-turn bays 31–100 and special midblock left bay 101. Exact taper locations remain unresolved without the original CAD.
 
 The Lankershim subset has 1,607,319 records. **Intersection 2 is the only zone with substantial through traffic in all four directions** (portal query, 2026-12-06), so the four-approach comparison uses it.
 
@@ -132,7 +132,13 @@ The pipeline is `traffic_cps/ngsim.py`, driven by `scripts/prepare_ngsim_lankers
 6. **Check censoring.** Trips first seen inside 150 m cannot cross the virtual detector. If fewer than 80% of an approach's trips are uncensored, its demand falls back to discharge counts, which are a lower bound on demand while queues persist. The choice is recorded and can be overridden in the config.
 7. **Convert to model demand.** Per-second counts are divided by the number of through lanes to give per-lane rates (`demand_raw.csv`), and smoothed with a 60 s centred moving average (`demand_smoothed.csv`). The lane count is set in the config, or inferred from regular lanes 1–9 and reported.
 
-### 2.4 Mapping to model inputs
+### 2.4 Stage 2 evidence validation
+
+The claim-level source audit is `docs/ngsim_evidence_register.md`, with a machine-readable index in `data/config/ngsim_evidence_index.json`. Evidence is classified as primary document, secondary report, raw-dataset measurement, inference, or unresolved. The timing schema in `data/config/lankershim_signal_timing.json` records supported values and leaves phase sequence, green splits, change intervals and coordination offset explicitly `null`; it must not be mistaken for a deployable timing plan.
+
+The independent utility `scripts/validate_ngsim_geometry.py` replays the existing cell calculation before any sensitivity analysis. On the supplied archive it reproduces all 7,809 nonempty South cells and 570 historical above-jam classifications. The flags form 34 consecutive runs and are overwhelmingly ordinary-lane observations: regular-only filtering leaves 569, and replacing per-vehicle zone-entry points with one median reference leaves 557. A four-lane divisor, supported at moderate confidence by the published NGSIM map, changes the maximum from 0.20 to 0.15 veh/m/lane and removes the flags. Because the raster does not establish lane 4's full longitudinal extent, this is reported as a sensitivity; production preprocessing and historical outputs are unchanged, and no density is clipped.
+
+### 2.5 Mapping to model inputs
 
 - **Four-approach model.** `DemandSpec(profile="table", table=...)` takes the N, S, E, W per-lane rates directly. With deterministic arrivals, `demand_raw` replays the observed counts. With Poisson arrivals, `demand_smoothed` acts as a time-varying intensity.
 - **Two-approach model.** It is deliberately **not** modified to accept four-approach data. An explicitly lossy critical-lane projection (A = max(N, S), B = max(E, W)) is provided for exploration only.

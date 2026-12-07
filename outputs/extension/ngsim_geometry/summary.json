@@ -1,0 +1,106 @@
+{
+  "intersection_id": 2,
+  "jam_density_veh_per_m_lane": 0.15,
+  "cell_length_m": 15.0,
+  "south": {
+    "current_lanes_used": 3,
+    "documented_through_lanes": 4,
+    "nonempty_cell_snapshots": 7809,
+    "current_divisor_violations": 570,
+    "documented_divisor_violations": 0,
+    "maximum_vehicles": 9,
+    "maximum_density_current": 0.2,
+    "maximum_density_documented": 0.15,
+    "occupancy_counts": {
+      "1": 1914,
+      "2": 1507,
+      "3": 1109,
+      "4": 953,
+      "5": 898,
+      "6": 858,
+      "7": 497,
+      "8": 64,
+      "9": 9
+    },
+    "violation_runs": 34,
+    "longest_violation_run_snapshots": 56,
+    "adjacent_violation_pairs": 536,
+    "stable_adjacent_pairs_jaccard_ge_0_5": 536,
+    "violating_snapshots_with_turn_bay_vehicle": 1,
+    "violating_snapshots_with_unknown_lane_vehicle": 0,
+    "regular_only_current_divisor_violations": 569,
+    "regular_only_documented_divisor_violations": 0,
+    "boundary_offset_sensitivity": [
+      {
+        "offset_m": -1.2192,
+        "nonempty_snapshots": 7753,
+        "violations": 239,
+        "max_density": 0.2222222222222222
+      },
+      {
+        "offset_m": 0.0,
+        "nonempty_snapshots": 7809,
+        "violations": 570,
+        "max_density": 0.2
+      },
+      {
+        "offset_m": 1.2192,
+        "nonempty_snapshots": 8086,
+        "violations": 398,
+        "max_density": 0.17777777777777778
+      },
+      {
+        "offset_m": 7.5,
+        "nonempty_snapshots": 8879,
+        "violations": 384,
+        "max_density": 0.17777777777777778
+      }
+    ],
+    "common_zone_entry_reference_sensitivity": {
+      "available": true,
+      "reference": "median South zone-entry coordinate",
+      "entry_x_m": 1966591.3355928,
+      "entry_y_m": 570922.785,
+      "nonempty_snapshots": 7833,
+      "violations": 557,
+      "max_density": 0.2,
+      "median_absolute_distance_change_m": 0.2680343601791506,
+      "p95_absolute_distance_change_m": 1.756862268826734
+    },
+    "vehicle_length_available": false,
+    "spacing_limitation": "The supplied reduced-column CSV omits v_length and v_class; spacing is front-center distance in the per-vehicle zone-entry projection, not a net bumper gap."
+  },
+  "lane_inference": {
+    "inferred": {
+      "E": 1,
+      "N": 3,
+      "S": 3,
+      "W": 2
+    },
+    "configured": {},
+    "documented": {
+      "N": 3,
+      "S": 4,
+      "E": null,
+      "W": null
+    }
+  },
+  "interpretation": "The current five-percent record-share rule omits map-supported South lane 4. A four-lane sensitivity removes above-jam classifications without clipping observations or changing jam density, but the published raster does not resolve lane 4's full longitudinal availability. Historical pipeline outputs are retained.",
+  "inputs": {
+    "raw_csv_sha256": "60bbe7625c969b79ca64e2092e56026ca54ca7b58633f9e92163a8b6f9e38b25",
+    "processed_cells_sha256": "120cc9888eb24421a53d727097b0bee25d01e7c5eed0922d494b74681ddd25e6",
+    "processed_metadata_sha256": "b7428c13b76d36f75855850a5ef3adaf281964383997e50acfee6320d51bdfbb",
+    "site_config_sha256": "648525327855524b8d6860e8b6c8253e3e7955f32f759785e4fd7c0f21d2ea04",
+    "timing_config_sha256": "4a0aad801f19c857b66550d0ae4b5b66d1d5bf4e727fd55b45b2eef466873632",
+    "evidence_index_sha256": "8bc2a94e42d153d933f7c4eb8c29ec1e11d8502fb8649d63ea26f019c7908f5a",
+    "evidence_register_sha256": "09b92c36991cc268999d1ae41bb0bcba655ed72afa9abbaf380c126e4ea69c25"
+  },
+  "evidence_ids": [
+    "GEOM-LANES-N-001",
+    "GEOM-LANES-S-001",
+    "LANE-ID-001",
+    "DATA-LANE-S-001",
+    "DENS-S-001",
+    "DENS-S-MECH-001"
+  ]
+}
