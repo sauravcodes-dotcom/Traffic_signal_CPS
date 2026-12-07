@@ -2,7 +2,7 @@
 
 ## Stage 2: NGSIM evidence validation (2026-12-07)
 
-- **Branch.** `feature/four-approach-ngsim-extension`; the original two-approach work and completed four-approach extension are preserved.
+- **Branch.** `feature/four-approach-ngsim-extension`; Stage 2 implementation commit `199fe0c`. The original two-approach work and completed four-approach extension are preserved.
 - **Implemented.** Stable claim IDs and uncertainty classes (`docs/ngsim_evidence_register.md`, `data/config/ngsim_evidence_index.json`), an uncertainty-preserving timing schema (`data/config/lankershim_signal_timing.json`), and an independent geometry/density diagnostic (`traffic_cps/ngsim_geometry.py`, `scripts/validate_ngsim_geometry.py`).
 - **Verified evidence.** The official metadata defines `Int_ID` 1–4 south-to-north and the Lankershim lane-code families. The current portal does not expose the ATSAC `int088` sheet or `RSM088`; unavailable timing fields remain `null`. A secondary dissertation reports a 100 s cycle, actuation and an approximately +28 s clock offset for Intersection 2; these are labeled secondary rather than promoted to official facts.
 - **South anomaly.** Independent replay matches all 7,809 nonempty processed cells and 570 three-lane above-jam flags. The flags are temporally persistent and almost entirely ordinary lanes. Four-lane normalization removes the flags, but lane 4's full longitudinal continuity is unresolved; this remains a sensitivity, not a production change.

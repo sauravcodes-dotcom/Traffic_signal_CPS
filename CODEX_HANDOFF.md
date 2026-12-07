@@ -2,6 +2,7 @@
 
 ## Stage 2 completion state
 
+- Stage 2 implementation is committed locally as `199fe0c` on `feature/four-approach-ngsim-extension` (design commit `a801cb0`).
 - The approved Stage 2 design is `docs/superpowers/specs/2026-12-06-ngsim-evidence-validation-design.md`.
 - Evidence is now indexed by stable IDs in `data/config/ngsim_evidence_index.json` and explained in `docs/ngsim_evidence_register.md`. The classifications deliberately distinguish official primary documents, secondary reporting, raw-data measurements, inference and unresolved facts.
 - `data/config/lankershim_signal_timing.json` is an evidence configuration, not an operational plan. The currently supported values are a secondary-reported 100 s cycle, actuated operation and approximately +28 s video-clock offset, plus official aggregate red fractions. The missing ATSAC `int088` timing sheet and `RSM088` mean phase order, green splits, clearance intervals and coordination offset remain `null`.
